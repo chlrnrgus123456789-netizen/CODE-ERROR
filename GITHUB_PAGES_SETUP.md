@@ -8,7 +8,7 @@
 | --- | --- |
 | `index.html` | GitHub Pages 루트 주소에서 홈페이지로 이동 |
 | `CodeError_Planning_Homepage.html` | 메인 홈페이지 |
-| `CodeError_Item_Catalog_200.md` | 홈페이지 아이템 카드 데이터 원본 |
+| `CodeError_Item_Catalog_180.md` | 홈페이지 아이템 카드 데이터 원본 |
 | `LineScore_Prototype.html` | 라인 점수 시스템 프로토타입 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 설정 |
 
@@ -32,4 +32,4 @@ git remote add origin https://github.com/사용자명/저장소명.git
 git push -u origin main
 ```
 
-GitHub Pages를 켠 뒤에는 `CodeError_Item_Catalog_200.md`를 수정하고 push하면 홈페이지 아이템 카드도 함께 갱신된다.
+GitHub Pages를 켠 뒤에는 `CodeError_Item_Catalog_180.md`를 수정하고 push하면 홈페이지 아이템 카드도 함께 갱신된다.

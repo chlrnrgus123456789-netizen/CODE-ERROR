@@ -831,7 +831,7 @@
         <div class="eyebrow">로그라이크 슈팅 아이템 결속 기획 홈</div>
         <h1>아이템은 회로가 되고, 배치는 빌드가 된다.</h1>
         <p>
-          지금까지 정리한 CODE ERROR의 태그, 등급, 200개 아이템, 라인 점수, 결속 방향을 한 화면에서 확인하는 내부 기획 페이지다.
+          지금까지 정리한 CODE ERROR의 태그, 등급, 180개 아이템, 라인 점수, 결속 방향을 한 화면에서 확인하는 내부 기획 페이지다.
           세피리아 아티팩트 페이지처럼 카드 기반으로 탐색하되, 우리 게임의 4 x 4 회로판과 단일 태그 아이템 구조에 맞춰 정리했다.
         </p>
         <div class="hero-actions">
@@ -873,8 +873,8 @@
 
     <section>
       <div class="stats" id="statRoot">
-        <div class="stat"><strong>10</strong><span>최신 활성 태그. 보급, 흡수, 과부하, 표식은 삭제.</span></div>
-        <div class="stat"><strong>200</strong><span>단일 태그 아이템 총량. 각 태그마다 20개씩 배치.</span></div>
+        <div class="stat"><strong>9</strong><span>최신 활성 태그. 보급, 흡수, 과부하, 표식, 폭발은 삭제.</span></div>
+        <div class="stat"><strong>180</strong><span>단일 태그 아이템 총량. 각 태그마다 20개씩 배치.</span></div>
         <div class="stat"><strong>7</strong><span>Normal부터 Chaos까지 등급 체계 유지.</span></div>
         <div class="stat"><strong>4 x 4</strong><span>최대 격자 기준. 시작 격자는 아직 미정.</span></div>
       </div>
@@ -891,7 +891,7 @@
     <section id="items">
       <div class="section-head">
         <h2>아이템 카탈로그</h2>
-        <p>카드는 `CodeError_Item_Catalog_200.md`에서 자동으로 읽어온다. 태그나 등급을 바꾸면 홈페이지에서도 그대로 반영된다.</p>
+        <p>카드는 `CodeError_Item_Catalog_180.md`에서 자동으로 읽어온다. 태그나 등급을 바꾸면 홈페이지에서도 그대로 반영된다.</p>
       </div>
       <div class="browser-shell">
         <div class="filters">
@@ -987,9 +987,9 @@
           <strong>아이템 및 결속 시스템 기획</strong>
           <span>격자 구조, 태그 시스템, 라인 점수, 결속 방향을 정리한 라이브 기획 문서.</span>
         </a>
-        <a class="doc-link" href="CodeError_Item_Catalog_200.md">
-          <strong>아이템 카탈로그 200</strong>
-          <span>10태그 x 20개, 총 200개 아이템 목록. 이 홈페이지의 카드 데이터 원본.</span>
+        <a class="doc-link" href="CodeError_Item_Catalog_180.md">
+          <strong>아이템 카탈로그 180</strong>
+          <span>9태그 x 20개, 총 180개 아이템 목록. 이 홈페이지의 카드 데이터 원본.</span>
         </a>
         <a class="doc-link" href="Sephiria_Artifact_Tablet_Research.md">
           <strong>세피리아 조사 정리</strong>
@@ -999,7 +999,7 @@
     </section>
 
     <footer>
-      CODE ERROR planning homepage. Reference structure inspired by Sephiria artifact archive, adapted for the current 10-tag item system.
+      CODE ERROR planning homepage. Reference structure inspired by Sephiria artifact archive, adapted for the current 9-tag item system.
     </footer>
   </main>
 
@@ -1019,7 +1019,6 @@
       { tag: "#방벽", code: "SH", color: "#b982ff", role: "방어와 보호막", desc: "쉴드 획득과 피해 감소, 쉴드 충격파를 담당한다.", stages: ["2 쉴드 획득량 +15%", "4 쉴드 획득 후 충격파", "6 획득량과 범위 증가", "8 2차 충격파"] },
       { tag: "#증폭", code: "AM", color: "#ff6f54", role: "치명타와 고화력", desc: "첫 발, 약점, 치확, 치피를 통해 한 발의 가치를 키운다.", stages: ["2 치명타 확률 +8%", "4 치명타 피해 +30%", "6 강화탄 치확 +15%", "8 다음 탄 확정 치명타"] },
       { tag: "#기동", code: "DS", color: "#52d7ff", role: "대시/회피 보상", desc: "대시 후 피해, 긴급장전, 이동 사격을 중심으로 스타일리쉬한 전투를 만든다.", stages: ["2 대시 후 피해 +10%", "4 대시 조건 쿨타임 -15%", "6 대시 시 긴급장전", "8 대시 후 피해와 특수 발동률 증가"] },
-      { tag: "#폭발", code: "EX", color: "#ff4d6a", role: "범위 피해", desc: "폭발탄, 지뢰, 처치 폭발로 공간을 정리한다.", stages: ["2 폭발 피해 +15%", "4 폭발 범위 +15%", "6 처치 시 2차 폭발", "8 첫 폭발 연쇄 강화"] },
       { tag: "#데이터", code: "DT", color: "#66e0ff", role: "경제와 선택지", desc: "골드, 상점, 보상, 라인 점수 보조로 런 운영을 바꾼다.", stages: ["2 골드/USB +10%", "4 상점 가격 -8%", "6 새로고침 비용 -30%", "8 보유 태그 후보 추가"] },
       { tag: "#생존", code: "SV", color: "#6de87a", role: "HP 유지력", desc: "최대 HP, 포션, 처치 회복, 치명상 방어를 담당한다.", stages: ["2 최대 HP +10%", "4 회복 효과량 +20%", "6 13회 처치마다 HP 회복", "8 치명상 버티기"] },
       { tag: "#판도라", code: "PD", color: "#d77bff", role: "조건부 개방", desc: "숨김 효과, 고레벨 개방, 조건 달성 보상으로 도박형 고성능을 만든다.", stages: ["2 조건부 효과 +10%", "4 개방 요구량 -1", "6 조건 달성 시 피해 +15%", "8 무작위 효과 2배"] }
@@ -1193,7 +1192,7 @@
       bindEvents();
 
       try {
-        const response = await fetch("CodeError_Item_Catalog_200.md", { cache: "no-store" });
+        const response = await fetch("CodeError_Item_Catalog_180.md", { cache: "no-store" });
         const markdown = await response.text();
         state.items = parseCatalog(markdown);
         renderTags();
