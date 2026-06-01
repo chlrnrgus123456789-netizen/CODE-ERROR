@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODE ERROR Line Score Prototype</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b0f;
+      --panel: #101821;
+      --line: #243343;
+      --text: #e8f3ff;
+      --muted: #8aa0b6;
+      --green: #24f06a;
+      --cyan: #22d3ee;
+      --gold: #ffd166;
+      --pink: #ff4fd8;
+      --danger: #ff5a6b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 25% 10%, rgba(36, 240, 106, 0.15), transparent 26rem),
+        radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.11), transparent 22rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, "Malgun Gothic", sans-serif;
+    }
+
+    main {
+      width: min(1120px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0;
+      display: grid;
+      grid-template-columns: minmax(360px, 520px) minmax(320px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    h1 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      grid-column: 1 / -1;
+      margin: -14px 0 4px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .board-wrap,
+    .side {
+      background: rgba(16, 24, 33, 0.82);
+      border: 1px solid rgba(138, 160, 182, 0.25);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      aspect-ratio: 1;
+      padding: 8px;
+      border: 1px solid rgba(36, 240, 106, 0.35);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        rgba(0, 0, 0, 0.28);
+      background-size: 24px 24px;
+      border-radius: 8px;
+    }
+
+    .cell {
+      min-width: 0;
+      border: 1px solid rgba(138, 160, 182, 0.32);
+      background: rgba(4, 10, 16, 0.88);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+      user-select: none;
+    }
+
+    .cell:hover {
+      border-color: rgba(36, 240, 106, 0.8);
+    }
+
+    .cell.filled {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.22), rgba(36, 240, 106, 0.1));
+      border-color: rgba(34, 211, 238, 0.8);
+    }
+
+    .cell.active-line {
+      box-shadow: inset 0 0 0 2px rgba(36, 240, 106, 0.7), 0 0 18px rgba(36, 240, 106, 0.22);
+    }
+
+    .cell.multi-line {
+      box-shadow: inset 0 0 0 2px rgba(255, 79, 216, 0.85), 0 0 24px rgba(255, 79, 216, 0.22);
+    }
+
+    .chip {
+      width: 62%;
+      aspect-ratio: 1;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.2), transparent 45%),
+        #1f93a5;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+    }
+
+    .filled .chip {
+      display: flex;
+    }
+
+    .line-overlay {
+      position: absolute;
+      inset: 8px;
+      pointer-events: none;
+    }
+
+    .score-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      border: 1px solid rgba(138, 160, 182, 0.2);
+      border-radius: 8px;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 1px solid rgba(138, 160, 182, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover {
+      border-color: rgba(36, 240, 106, 0.75);
+    }
+
+    .list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .line-item {
+      display: grid;
+      grid-template-columns: 70px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid rgba(138, 160, 182, 0.2);
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 7px;
+      padding: 9px 10px;
+    }
+
+    .badge {
+      color: #06120a;
+      background: var(--green);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .points {
+      color: var(--gold);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .rules {
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .rules strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 840px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>라인 점수 시스템 프로토타입</h1>
+    <p class="subtitle">칸을 클릭해 아이템을 배치하거나 제거합니다. 끝과 끝이 완전히 연결된 줄, 열, 대각선에 따라 점수가 계산됩니다.</p>
+
+    <section class="board-wrap">
+      <div class="board" id="board" aria-label="4x4 inventory grid">
+        <svg class="line-overlay" id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="controls">
+        <button id="presetA">예시 A</button>
+        <button id="presetB">예시 B</button>
+        <button id="randomize">랜덤</button>
+        <button id="clear">초기화</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="score-card">
+        <div class="metric">
+          <div class="label">라인 점수</div>
+          <div class="value" id="score">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">완성 라인</div>
+          <div class="value" id="lineCount">0</div>
+        </div>
+      </div>
+
+      <ul class="list" id="lineList"></ul>
+
+      <div class="rules">
+        <p><strong>점수 규칙</strong></p>
+        <p>보드의 끝과 끝이 완전히 연결된 라인만 인정됩니다.<br>
+        2칸 대각선 완성: +1점<br>
+        3칸 대각선 완성: +2점<br>
+        4칸 줄/열/대각선 완성: +3점</p>
+        <p>중간에 끊기거나 불완전한 부분 연결은 점수를 획득할 수 없습니다.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const SIZE = 4;
+    const boardEl = document.getElementById('board');
+    const overlayEl = document.getElementById('overlay');
+    const scoreEl = document.getElementById('score');
+    const lineCountEl = document.getElementById('lineCount');
+    const lineListEl = document.getElementById('lineList');
+    const cells = [];
+    let grid = Array(SIZE * SIZE).fill(false);
+
+    const lineDefs = buildLines();
+
+    function idx(row, col) {
+      return row * SIZE + col;
+    }
+
+    function buildLines() {
+      const lines = [];
+
+      for (let r = 0; r < SIZE; r++) {
+        lines.push({
+          type: 'row',
+          label: `${r + 1}행`,
+          points: 3,
+          cells: Array.from({ length: SIZE }, (_, c) => idx(r, c))
+        });
+      }
+
+      for (let c = 0; c < SIZE; c++) {
+        lines.push({
+          type: 'col',
+          label: `${c + 1}열`,
+          points: 3,
+          cells: Array.from({ length: SIZE }, (_, r) => idx(r, c))
+        });
+      }
+
+      for (const dir of [1, -1]) {
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const prevR = r - 1;
+            const prevC = c - dir;
+            if (prevR >= 0 && prevR < SIZE && prevC >= 0 && prevC < SIZE) continue;
+
+            const run = [];
+            let rr = r;
+            let cc = c;
+            while (rr >= 0 && rr < SIZE && cc >= 0 && cc < SIZE) {
+              run.push(idx(rr, cc));
+              rr++;
+              cc += dir;
+            }
+
+            if (run.length >= 2) {
+              lines.push({
+                type: 'diag',
+                label: `${run.length}칸 대각선`,
+                points: run.length === 4 ? 3 : (run.length === 3 ? 2 : 1),
+                cells: run
+              });
+            }
+          }
+        }
+      }
+
+      return dedupeLines(lines);
+    }
+
+    function dedupeLines(lines) {
+      const seen = new Set();
+      return lines.filter(line => {
+        const key = line.cells.join('-');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function createBoard() {
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        const cell = document.createElement('button');
+        cell.className = 'cell';
+        cell.type = 'button';
+        cell.setAttribute('aria-label', `${Math.floor(i / SIZE) + 1}행 ${(i % SIZE) + 1}열`);
+        cell.innerHTML = `<span class="chip">${i + 1}</span>`;
+        cell.addEventListener('click', () => {
+          grid[i] = !grid[i];
+          render();
+        });
+        cells.push(cell);
+        boardEl.appendChild(cell);
+      }
+    }
+
+    function calculate() {
+      const completed = [];
+      for (const line of lineDefs) {
+        if (line.cells.every(cellIndex => grid[cellIndex])) completed.push(line);
+      }
+      const total = completed.reduce((sum, line) => sum + line.points, 0);
+      return { completed, total };
+    }
+
+    function render() {
+      const { completed, total } = calculate();
+      const hitCount = Array(SIZE * SIZE).fill(0);
+
+      for (const line of completed) {
+        for (const cellIndex of line.cells) hitCount[cellIndex]++;
+      }
+
+      cells.forEach((cell, i) => {
+        cell.classList.toggle('filled', grid[i]);
+        cell.classList.toggle('active-line', hitCount[i] === 1);
+        cell.classList.toggle('multi-line', hitCount[i] > 1);
+      });
+
+      scoreEl.textContent = total;
+      lineCountEl.textContent = completed.length;
+      renderLineList(completed);
+      renderOverlay(completed);
+    }
+
+    function renderLineList(lines) {
+      lineListEl.innerHTML = '';
+      if (lines.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'line-item';
+        empty.innerHTML = `<span class="badge">대기</span><span>완성된 라인이 없습니다</span><span class="points">+0</span>`;
+        lineListEl.appendChild(empty);
+        return;
+      }
+
+      lines.forEach(line => {
+        const li = document.createElement('li');
+        li.className = 'line-item';
+        const typeLabel = line.type === 'row' ? '줄' : line.type === 'col' ? '열' : '대각';
+        li.innerHTML = `<span class="badge">${typeLabel}</span><span>${line.label} · ${line.cells.map(i => i + 1).join(', ')}</span><span class="points">+${line.points}</span>`;
+        lineListEl.appendChild(li);
+      });
+    }
+
+    function renderOverlay(lines) {
+      overlayEl.innerHTML = '';
+      for (const line of lines) {
+        const points = line.cells.map(cellCenter);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        path.setAttribute('points', points.map(p => `${p.x},${p.y}`).join(' '));
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', line.type === 'diag' ? '#ff4fd8' : '#24f06a');
+        path.setAttribute('stroke-width', line.type === 'diag' ? '1.8' : '2.2');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('opacity', '0.9');
+        overlayEl.appendChild(path);
+      }
+    }
+
+    function cellCenter(cellIndex) {
+      const row = Math.floor(cellIndex / SIZE);
+      const col = cellIndex % SIZE;
+      const step = 100 / SIZE;
+      return {
+        x: col * step + step / 2,
+        y: row * step + step / 2
+      };
+    }
+
+    function setGrid(indices) {
+      grid = Array(SIZE * SIZE).fill(false);
+      for (const i of indices) grid[i] = true;
+      render();
+    }
+
+    document.getElementById('presetA').addEventListener('click', () => {
+      setGrid([0, 3, 5, 6, 7, 10, 15]);
+    });
+
+    document.getElementById('presetB').addEventListener('click', () => {
+      setGrid([0, 4, 8, 12, 1, 6, 11, 13, 14, 15]);
+    });
+
+    document.getElementById('randomize').addEventListener('click', () => {
+      grid = grid.map(() => Math.random() > 0.45);
+      render();
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      grid = Array(SIZE * SIZE).fill(false);
+      render();
+    });
+
+    createBoard();
+    setGrid([0, 3, 5, 6, 7, 10, 15]);
+  </script>
+</body>
+</html>
